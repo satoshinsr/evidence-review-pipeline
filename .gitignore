@@ -20,3 +20,13 @@ venv/
 .idea/
 .DS_Store
 Thumbs.db
+
+# Caches, build output and local reports
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+build/
+dist/
+*.egg-info/
+*.partial.docx
+NESR_*
