@@ -1,0 +1,11 @@
+# Optional roster (--learners). `folder` is the sub-folder or top-level zip name.
+# Aliases are also redacted from other learners' feedback.
+learners:
+  - folder: alex_sample
+    display_name: Alex Sample
+    learner_id: SAMPLE-001   # optional: a stable ID keeps tracker rows together across cohorts
+  - folder: jordan_example
+    display_name: Jordan Example
+    aliases: [Jordie]
+  - folder: _tutor_resources
+    exclude: true

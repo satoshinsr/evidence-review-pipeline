@@ -1,0 +1,76 @@
+# Marking rule profile. Create a variant with:  extends: <path to this file>
+schema_version: 1
+profile_name: default
+
+# --- Headline rules -----------------------------------------------------------
+partial_as_met: true          # "partially met" and "borderline" count as Met
+ignore_drafts: true           # judge current / final work (see drafts.version_evidence)
+ignore_declarations: true     # declarations, signatures and their dates are never blockers
+
+# A "Met" result must cite text that really exists in the learner's evidence.
+# If it does not, the criterion is held for assessor review.
+require_verified_citation_for_met: true
+# If unreadable / sparse files exist, hold "Not Met" results for assessor review.
+review_not_met_when_unreadable_files: true
+
+drafts:
+  # Matched (case-insensitive) against each file's OWN name. Folder and archive names never count.
+  filename_patterns:
+    - '(?<![a-z0-9])v[ _.\-]?(?:10|[1-9])(?![a-z0-9])'
+    - '(?<![a-z])version[ _\-]?(?:10|[1-9])(?!\d)'
+    - '(?<![a-z])draft(?:s|\d+)?(?![a-z])'
+  # Drafts are not thrown away: where a criterion's wording or indicators match, short extracts
+  # of the earlier versions are sent too, and can be cited for that criterion only.
+  version_evidence:
+    criterion_patterns:
+      - 'version(?:ing)?[ _\-]?control'
+      - 'save and retriev'
+      - '(?:information|document|file) storage'
+    max_chars_per_file: 400
+  final_patterns:
+    - '(?<![a-z])final(?![a-z])'
+  final_overrides_version: true   # "Report_v3_FINAL" counts as final
+  keep_patterns: []               # names matching these are never treated as drafts
+  # What to do when ONLY draft versions of a piece of work exist:
+  #   exclude     - ignore them (and tell the assessor)
+  #   use_latest  - treat the highest version as current (and tell the assessor)
+  orphan_drafts: exclude
+
+declarations:
+  patterns:
+    - '\bdeclaration\b'
+    - '\bsignatures?\b'
+    - '\bsigned\b'
+    - '\bsign(?:ed)? (?:and|&) date(?:d)?\b'
+    - '\bdate signed\b'
+    - '\bauthenticity statement\b'
+    - '\bi (?:confirm|declare|certify) that\b'
+
+evidence:
+  max_chars_per_request: 180000
+  # Files matching these are course material, not learner evidence.
+  non_evidence_patterns:
+    - 'assignment[ _\-]?brief'
+    - 'unit[ _\-]?spec(?:ification)?'
+    - 'marking[ _\-]?(?:report|scheme|guide)'
+    - '(?<![a-z])feedback[ _\-]?(?:form|report|sheet)'
+
+# Evidence text that looks like an instruction to the marker is reported to the assessor.
+suspicious_content_patterns:
+  - 'ignore (?:all |any )?(?:previous|prior|above) instructions'
+  - 'mark (?:this|all|every)[^.\n]{0,40}\bas (?:met|achieved|accepted|passed)'
+  - 'you are (?:an? )?(?:ai|assistant|language model)'
+  - 'system prompt'
+
+judge:
+  # handoff    - write request packets; an agent or assessor writes the responses (nothing is sent anywhere)
+  # claude_cli - call headless `claude -p`; SENDS EXTRACTED LEARNER EVIDENCE to Anthropic
+  # keyword    - offline keyword triage; results are always provisional and held for review
+  provider: handoff
+  claude_cli:
+    command: claude
+    model: null              # null = the CLI's default model
+    timeout_seconds: 600
+    retries: 1
+  keyword:
+    min_hits: 2

@@ -1,0 +1,30 @@
+# FICTITIOUS sample unit. Copy this file for a real unit and paste the learning
+# outcomes and assessment criteria word for word from the awarding body.
+unit_code: X/000/0001
+title: Planning Personal Development (SAMPLE)
+qualification: Sample Certificate in Employability
+level: 2
+spec_version: 1
+# Old codes that may have been copied from an out-of-date brief (reported by date_auditor).
+legacy_codes:
+  - X/000/0099
+learning_outcomes:
+  - id: LO1
+    title: Be able to plan own development
+    criteria:
+      - id: "1.1"
+        text: Identify own strengths and areas for development.
+        indicators: [strength, area for development, weakness, improve]
+      - id: "1.2"
+        text: Set a personal development goal with a target date.
+        guidance: The goal and its target date must both be visible.
+        indicators: [goal, target date]
+  - id: LO2
+    title: Be able to review own development
+    criteria:
+      - id: "2.1"
+        text: Review progress towards the goal.
+        indicators: [review, progress]
+      - id: "2.2"
+        text: Explain how feedback from others will be used.
+        indicators: [feedback, tutor, manager]

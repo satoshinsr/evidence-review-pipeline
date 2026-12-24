@@ -1,0 +1,24 @@
+# Example: correct an old unit code that was copied from an out-of-date brief.
+# 1. plan   (read-only preview)   2. review logs/patch_plan.md
+# 3. set approval below           4. apply with --approve <plan hash>
+patch_id: sample-unit-code-fix
+description: Replace the superseded sample unit code.
+replacements:
+  - id: R1
+    find: X/000/0099
+    replace: X/000/0001
+    reason: Old unit code copied from the previous assignment brief.
+    case_sensitive: true
+    whole_match: true      # never match inside a longer code or word
+    allow_in_prose: false  # leave long paragraphs (learner answers) alone
+targets:
+  base_dir: sample_submissions
+  include: ['**/*.docx', '**/*.pptx', '**/*.xlsx', '**/*.txt', '**/*.pdf', '**/*.zip']
+  exclude: []
+protection:
+  max_prose_words: 25
+exclude_occurrences: []    # occurrence ids from the preview that must NOT change
+approval:
+  approved: false          # set to true only after reviewing the preview
+  approved_by: null
+  approved_on: null

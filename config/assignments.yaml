@@ -1,0 +1,28 @@
+# How submitted files are grouped into assignments (qualification-wide marking).
+# Create a cohort variant with:  extends: <path to this file>   and pass --assignments.
+schema_version: 1
+
+# item   : each submitted file, or a whole archive, is matched across learners by its
+#          name with learner names, version / draft / "final" markers and copy numbers removed
+# folder : the first folder inside each learner's folder is the assignment
+#          (loose files fall back to "item")
+group_by: item
+
+# true: a file joins EVERY explicit assignment that matches it (for a folder shared by two units).
+allow_multiple: false
+
+# Optional per explicit assignment:
+#   unit_code: the unit this assignment is mainly for (used by `select --auto`)
+#   criteria_label: label in folder names whose numbers are judged first, e.g. 'PLN' in 'PLN 1.1,1.2'
+#   criteria: {unit code: [criterion ids]} judges ONLY these for that assignment (default: every unit)
+
+# Explicit assignments take priority. Patterns are matched (case-insensitive) against
+# the path inside the learner's folder. Use this to merge several files into one
+# assignment or to join names that differ between learners.
+#   - id: PLAN
+#     title: Development plan
+#     match: ['development[ _]plan', 'progress[ _]screenshot']
+assignments: []
+
+# Files that belong to no assignment (they are listed in the assessor summary).
+ignore_patterns: []

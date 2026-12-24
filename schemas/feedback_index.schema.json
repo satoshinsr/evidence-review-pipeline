@@ -1,0 +1,93 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "feedback_index",
+ "type": "object",
+ "properties": {
+  "schema_version": {
+   "type": "integer"
+  },
+  "matrix_digest": {
+   "type": "string"
+  },
+  "generated": {
+   "type": "string"
+  },
+  "entries": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "assignment_id": {
+      "type": "string"
+     },
+     "assignment_title": {
+      "type": "string"
+     },
+     "learner_id": {
+      "type": "string"
+     },
+     "learner_name": {
+      "type": "string"
+     },
+     "held": {
+      "type": "boolean"
+     },
+     "files": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "referenced": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "properties": {
+        "unit_code": {
+         "type": "string"
+        },
+        "criterion_id": {
+         "type": "string"
+        }
+       },
+       "required": [
+        "unit_code",
+        "criterion_id"
+       ],
+       "additionalProperties": false
+      }
+     },
+     "accepted": {
+      "type": "integer"
+     },
+     "decision": {
+      "enum": [
+       "Accepted",
+       "Not Accepted",
+       "No criteria referenced"
+      ]
+     }
+    },
+    "required": [
+     "assignment_id",
+     "assignment_title",
+     "learner_id",
+     "learner_name",
+     "held",
+     "files",
+     "referenced",
+     "accepted",
+     "decision"
+    ],
+    "additionalProperties": false
+   }
+  }
+ },
+ "required": [
+  "schema_version",
+  "matrix_digest",
+  "generated",
+  "entries"
+ ],
+ "additionalProperties": true
+}

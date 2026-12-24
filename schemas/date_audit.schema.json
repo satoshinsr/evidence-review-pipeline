@@ -1,0 +1,348 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "date_audit",
+ "type": "object",
+ "properties": {
+  "schema_version": {
+   "type": "integer"
+  },
+  "run_id": {
+   "type": "string"
+  },
+  "generated": {
+   "type": "string"
+  },
+  "window": {
+   "type": "object",
+   "properties": {
+    "start": {
+     "type": "string"
+    },
+    "end": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "start",
+    "end"
+   ],
+   "additionalProperties": true
+  },
+  "as_of": {
+   "type": "string"
+  },
+  "numeric_order": {
+   "type": "string",
+   "enum": [
+    "DMY",
+    "MDY"
+   ]
+  },
+  "findings": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "learner_id": {
+      "type": "string"
+     },
+     "learner_name": {
+      "type": "string"
+     },
+     "file": {
+      "type": "string"
+     },
+     "location": {
+      "type": "string"
+     },
+     "category": {
+      "type": "string",
+      "enum": [
+       "content",
+       "screenshot",
+       "metadata",
+       "filename"
+      ]
+     },
+     "raw": {
+      "type": "string"
+     },
+     "date": {
+      "type": "string"
+     },
+     "alternative_date": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "precision": {
+      "type": "string",
+      "enum": [
+       "day",
+       "month"
+      ]
+     },
+     "status": {
+      "type": "string",
+      "enum": [
+       "before_window",
+       "after_window",
+       "ambiguous",
+       "future"
+      ]
+     },
+     "context": {
+      "type": "string"
+     },
+     "reason": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "learner_id",
+     "learner_name",
+     "file",
+     "location",
+     "category",
+     "raw",
+     "date",
+     "alternative_date",
+     "precision",
+     "status",
+     "context",
+     "reason"
+    ],
+    "additionalProperties": true
+   }
+  },
+  "info": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "learner_id": {
+      "type": "string"
+     },
+     "learner_name": {
+      "type": "string"
+     },
+     "file": {
+      "type": "string"
+     },
+     "location": {
+      "type": "string"
+     },
+     "category": {
+      "type": "string",
+      "enum": [
+       "content",
+       "screenshot",
+       "metadata",
+       "filename"
+      ]
+     },
+     "raw": {
+      "type": "string"
+     },
+     "date": {
+      "type": "string"
+     },
+     "alternative_date": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "precision": {
+      "type": "string",
+      "enum": [
+       "day",
+       "month"
+      ]
+     },
+     "status": {
+      "type": "string",
+      "enum": [
+       "before_window",
+       "after_window",
+       "ambiguous",
+       "future"
+      ]
+     },
+     "context": {
+      "type": "string"
+     },
+     "reason": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "learner_id",
+     "learner_name",
+     "file",
+     "location",
+     "category",
+     "raw",
+     "date",
+     "alternative_date",
+     "precision",
+     "status",
+     "context",
+     "reason"
+    ],
+    "additionalProperties": true
+   }
+  },
+  "suppressed": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "learner_id": {
+      "type": "string"
+     },
+     "learner_name": {
+      "type": "string"
+     },
+     "file": {
+      "type": "string"
+     },
+     "location": {
+      "type": "string"
+     },
+     "category": {
+      "type": "string",
+      "enum": [
+       "content",
+       "screenshot",
+       "metadata",
+       "filename"
+      ]
+     },
+     "raw": {
+      "type": "string"
+     },
+     "date": {
+      "type": "string"
+     },
+     "alternative_date": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "precision": {
+      "type": "string",
+      "enum": [
+       "day",
+       "month"
+      ]
+     },
+     "status": {
+      "type": "string",
+      "enum": [
+       "before_window",
+       "after_window",
+       "ambiguous",
+       "future"
+      ]
+     },
+     "context": {
+      "type": "string"
+     },
+     "reason": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "learner_id",
+     "learner_name",
+     "file",
+     "location",
+     "category",
+     "raw",
+     "date",
+     "alternative_date",
+     "precision",
+     "status",
+     "context",
+     "reason"
+    ],
+    "additionalProperties": true
+   }
+  },
+  "consistency": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "type": {
+      "type": "string"
+     },
+     "learner_id": {
+      "type": "string"
+     },
+     "learner_name": {
+      "type": "string"
+     },
+     "file": {
+      "type": "string"
+     },
+     "location": {
+      "type": "string"
+     },
+     "detail": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "type",
+     "learner_id",
+     "learner_name",
+     "file",
+     "location",
+     "detail"
+    ],
+    "additionalProperties": true
+   }
+  },
+  "documents_skipped": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "learner_id": {
+      "type": "string"
+     },
+     "file": {
+      "type": "string"
+     },
+     "reason": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "learner_id",
+     "file",
+     "reason"
+    ],
+    "additionalProperties": true
+   }
+  }
+ },
+ "required": [
+  "schema_version",
+  "run_id",
+  "generated",
+  "window",
+  "as_of",
+  "numeric_order",
+  "findings",
+  "info",
+  "suppressed",
+  "consistency",
+  "documents_skipped"
+ ],
+ "additionalProperties": true
+}

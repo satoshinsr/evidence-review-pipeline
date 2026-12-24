@@ -1,0 +1,456 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "assignment_matrix",
+ "type": "object",
+ "properties": {
+  "schema_version": {
+   "type": "integer"
+  },
+  "run_id": {
+   "type": "string"
+  },
+  "generated": {
+   "type": "string"
+  },
+  "qualification": {
+   "type": "string",
+   "minLength": 1
+  },
+  "judge_provider": {
+   "type": "string"
+  },
+  "rules": {
+   "type": "object"
+  },
+  "complete": {
+   "type": "boolean"
+  },
+  "units": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "unit_code": {
+      "type": "string"
+     },
+     "unit_title": {
+      "type": "string"
+     },
+     "criteria": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "properties": {
+        "criterion_id": {
+         "type": "string"
+        },
+        "text": {
+         "type": "string"
+        },
+        "learning_outcome": {
+         "type": "string"
+        }
+       },
+       "required": [
+        "criterion_id",
+        "text",
+        "learning_outcome"
+       ],
+       "additionalProperties": true
+      }
+     }
+    },
+    "required": [
+     "unit_code",
+     "unit_title",
+     "criteria"
+    ],
+    "additionalProperties": true
+   },
+   "minItems": 1
+  },
+  "units_without_qualification": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   }
+  },
+  "units_beside_not_included": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   }
+  },
+  "unreadable_unit_files": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   }
+  },
+  "excluded_files": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "learner_id": {
+      "type": "string"
+     },
+     "file": {
+      "type": "string"
+     },
+     "reason": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "learner_id",
+     "file",
+     "reason"
+    ],
+    "additionalProperties": true
+   }
+  },
+  "ignored_files": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   }
+  },
+  "assignments": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "assignment_id": {
+      "type": "string"
+     },
+     "title": {
+      "type": "string"
+     },
+     "submissions": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "properties": {
+        "learner_id": {
+         "type": "string"
+        },
+        "learner_name": {
+         "type": "string"
+        },
+        "files": {
+         "type": "array",
+         "items": {
+          "type": "string"
+         }
+        },
+        "source_items": {
+         "type": "array",
+         "items": {
+          "type": "string"
+         }
+        },
+        "excluded": {
+         "type": "array",
+         "items": {
+          "type": "object",
+          "properties": {
+           "file": {
+            "type": "string"
+           },
+           "reason": {
+            "type": "string"
+           }
+          },
+          "required": [
+           "file",
+           "reason"
+          ],
+          "additionalProperties": true
+         }
+        },
+        "attention": {
+         "type": "array",
+         "items": {
+          "type": "string"
+         }
+        },
+        "results": {
+         "type": "array",
+         "items": {
+          "type": "object",
+          "properties": {
+           "unit_code": {
+            "type": "string"
+           },
+           "state": {
+            "enum": [
+             "evaluated",
+             "awaiting_judgement",
+             "judge_error"
+            ]
+           },
+           "message": {
+            "type": "string"
+           },
+           "criteria": {
+            "type": "array",
+            "items": {
+             "type": "object",
+             "properties": {
+              "criterion_id": {
+               "type": "string"
+              },
+              "learning_outcome": {
+               "type": "string"
+              },
+              "text": {
+               "type": "string"
+              },
+              "raw_verdict": {
+               "type": "string",
+               "enum": [
+                "met",
+                "partially_met",
+                "borderline",
+                "not_met",
+                "cannot_determine"
+               ]
+              },
+              "final_status": {
+               "type": "string",
+               "enum": [
+                "Met",
+                "Not Met"
+               ]
+              },
+              "decision": {
+               "type": "string",
+               "enum": [
+                "Accepted",
+                "Not Accepted"
+               ]
+              },
+              "needs_review": {
+               "type": "boolean"
+              },
+              "review_reasons": {
+               "type": "array",
+               "items": {
+                "type": "string"
+               }
+              },
+              "rules_applied": {
+               "type": "array",
+               "items": {
+                "type": "string"
+               }
+              },
+              "citations": {
+               "type": "array",
+               "items": {
+                "type": "object",
+                "properties": {
+                 "segment_id": {
+                  "type": "string"
+                 },
+                 "doc_id": {
+                  "type": "string"
+                 },
+                 "file": {
+                  "type": "string"
+                 },
+                 "location": {
+                  "type": "string"
+                 },
+                 "section": {
+                  "type": "string"
+                 },
+                 "quote": {
+                  "type": "string"
+                 }
+                },
+                "required": [
+                 "segment_id",
+                 "doc_id",
+                 "file",
+                 "location",
+                 "section",
+                 "quote"
+                ],
+                "additionalProperties": true
+               }
+              },
+              "unverified_citations": {
+               "type": "array",
+               "items": {
+                "type": "object",
+                "properties": {
+                 "segment_id": {
+                  "type": "string"
+                 },
+                 "quote": {
+                  "type": "string"
+                 }
+                },
+                "required": [
+                 "segment_id",
+                 "quote"
+                ],
+                "additionalProperties": false
+               }
+              },
+              "strength_comment": {
+               "type": "string"
+              },
+              "improvement_comment": {
+               "type": "string"
+              },
+              "improvement_questions": {
+               "type": "array",
+               "items": {
+                "type": "string"
+               }
+              },
+              "missing_items": {
+               "type": "array",
+               "items": {
+                "type": "string"
+               }
+              },
+              "suppressed_missing_items": {
+               "type": "array",
+               "items": {
+                "type": "string"
+               }
+              },
+              "improvement_locations": {
+               "type": "array",
+               "items": {
+                "type": "object",
+                "properties": {
+                 "segment_id": {
+                  "type": "string"
+                 },
+                 "doc_id": {
+                  "type": "string"
+                 },
+                 "file": {
+                  "type": "string"
+                 },
+                 "location": {
+                  "type": "string"
+                 },
+                 "section": {
+                  "type": "string"
+                 },
+                 "quote": {
+                  "type": "string"
+                 }
+                },
+                "required": [
+                 "segment_id",
+                 "doc_id",
+                 "file",
+                 "location",
+                 "section",
+                 "quote"
+                ],
+                "additionalProperties": true
+               }
+              },
+              "rationale": {
+               "type": "string"
+              }
+             },
+             "required": [
+              "criterion_id",
+              "learning_outcome",
+              "text",
+              "raw_verdict",
+              "final_status",
+              "decision",
+              "needs_review",
+              "review_reasons",
+              "rules_applied",
+              "citations",
+              "unverified_citations",
+              "strength_comment",
+              "improvement_comment",
+              "improvement_questions",
+              "missing_items",
+              "suppressed_missing_items",
+              "improvement_locations",
+              "rationale"
+             ],
+             "additionalProperties": true
+            }
+           },
+           "attention": {
+            "type": "array",
+            "items": {
+             "type": "string"
+            }
+           },
+           "assessor_notes": {
+            "type": "array",
+            "items": {
+             "type": "string"
+            }
+           }
+          },
+          "required": [
+           "unit_code",
+           "state",
+           "message",
+           "criteria",
+           "attention",
+           "assessor_notes"
+          ],
+          "additionalProperties": true
+         }
+        }
+       },
+       "required": [
+        "learner_id",
+        "learner_name",
+        "files",
+        "source_items",
+        "excluded",
+        "attention",
+        "results"
+       ],
+       "additionalProperties": true
+      },
+      "minItems": 1
+     }
+    },
+    "required": [
+     "assignment_id",
+     "title",
+     "submissions"
+    ],
+    "additionalProperties": true
+   }
+  },
+  "digest": {
+   "type": "string"
+  }
+ },
+ "required": [
+  "schema_version",
+  "run_id",
+  "generated",
+  "qualification",
+  "judge_provider",
+  "rules",
+  "complete",
+  "units",
+  "units_without_qualification",
+  "excluded_files",
+  "ignored_files",
+  "assignments",
+  "digest"
+ ],
+ "additionalProperties": true
+}

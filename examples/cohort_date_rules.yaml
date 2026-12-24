@@ -1,0 +1,6 @@
+# One file per cohort. Only list what differs from config/date_rules.yaml.
+extends: ../config/date_rules.yaml
+allowed_window:
+  start: '2026-09-01'
+  end: '2026-11-30'
+as_of: '2026-11-29'

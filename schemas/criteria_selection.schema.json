@@ -1,0 +1,98 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "criteria_selection",
+ "type": "object",
+ "properties": {
+  "schema_version": {
+   "type": "integer"
+  },
+  "qualification": {
+   "type": "string"
+  },
+  "matrix_digest": {
+   "type": "string"
+  },
+  "chosen_at": {
+   "type": "string"
+  },
+  "how": {
+   "enum": [
+    "typed",
+    "command line",
+    "file",
+    "automatic",
+    "per learner"
+   ]
+  },
+  "selections": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "assignment_id": {
+      "type": "string"
+     },
+     "title": {
+      "type": "string"
+     },
+     "criteria": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "properties": {
+        "unit_code": {
+         "type": "string"
+        },
+        "criterion_id": {
+         "type": "string"
+        }
+       },
+       "required": [
+        "unit_code",
+        "criterion_id"
+       ],
+       "additionalProperties": false
+      }
+     },
+     "by_learner": {
+      "type": "object",
+      "additionalProperties": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "unit_code": {
+          "type": "string"
+         },
+         "criterion_id": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "unit_code",
+         "criterion_id"
+        ],
+        "additionalProperties": false
+       }
+      }
+     }
+    },
+    "required": [
+     "assignment_id",
+     "title",
+     "criteria"
+    ],
+    "additionalProperties": false
+   }
+  }
+ },
+ "required": [
+  "schema_version",
+  "qualification",
+  "matrix_digest",
+  "chosen_at",
+  "how",
+  "selections"
+ ],
+ "additionalProperties": false
+}

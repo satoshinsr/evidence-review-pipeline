@@ -1,0 +1,9 @@
+# How unit specs are found for --qualification. The units folder is searched including
+# its sub-folders. A unit is included only if its own file names the qualification.
+schema_version: 1
+
+# Folder names (regular expressions, case-insensitive) that are never searched.
+exclude_folders:
+  - '^originals$'
+  - '^unused'
+  - '^\.'

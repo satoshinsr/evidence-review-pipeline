@@ -1,0 +1,376 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "evaluation",
+ "type": "object",
+ "properties": {
+  "schema_version": {
+   "type": "integer"
+  },
+  "run_id": {
+   "type": "string"
+  },
+  "generated": {
+   "type": "string"
+  },
+  "unit_code": {
+   "type": "string"
+  },
+  "unit_title": {
+   "type": "string"
+  },
+  "scope": {
+   "type": "string",
+   "enum": [
+    "full",
+    "subset"
+   ]
+  },
+  "criteria_assessed": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   }
+  },
+  "judge_provider": {
+   "type": "string"
+  },
+  "rules": {
+   "type": "object"
+  },
+  "learners": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "learner_id": {
+      "type": "string"
+     },
+     "learner_name": {
+      "type": "string"
+     },
+     "state": {
+      "type": "string",
+      "enum": [
+       "evaluated",
+       "awaiting_judgement",
+       "judge_error"
+      ]
+     },
+     "message": {
+      "type": "string"
+     },
+     "scope": {
+      "type": "string",
+      "enum": [
+       "full",
+       "subset"
+      ]
+     },
+     "overall": {
+      "anyOf": [
+       {
+        "type": "null"
+       },
+       {
+        "type": "object",
+        "properties": {
+         "decision": {
+          "type": "string",
+          "enum": [
+           "Accepted",
+           "Not Accepted"
+          ]
+         },
+         "accepted": {
+          "type": "integer"
+         },
+         "assessed": {
+          "type": "integer"
+         },
+         "needs_review": {
+          "type": "boolean"
+         },
+         "provisional": {
+          "type": "boolean"
+         }
+        },
+        "required": [
+         "decision",
+         "accepted",
+         "assessed",
+         "needs_review",
+         "provisional"
+        ],
+        "additionalProperties": true
+       }
+      ]
+     },
+     "criteria": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "properties": {
+        "criterion_id": {
+         "type": "string"
+        },
+        "learning_outcome": {
+         "type": "string"
+        },
+        "text": {
+         "type": "string"
+        },
+        "raw_verdict": {
+         "type": "string",
+         "enum": [
+          "met",
+          "partially_met",
+          "borderline",
+          "not_met",
+          "cannot_determine"
+         ]
+        },
+        "final_status": {
+         "type": "string",
+         "enum": [
+          "Met",
+          "Not Met"
+         ]
+        },
+        "decision": {
+         "type": "string",
+         "enum": [
+          "Accepted",
+          "Not Accepted"
+         ]
+        },
+        "needs_review": {
+         "type": "boolean"
+        },
+        "review_reasons": {
+         "type": "array",
+         "items": {
+          "type": "string"
+         }
+        },
+        "rules_applied": {
+         "type": "array",
+         "items": {
+          "type": "string"
+         }
+        },
+        "citations": {
+         "type": "array",
+         "items": {
+          "type": "object",
+          "properties": {
+           "segment_id": {
+            "type": "string"
+           },
+           "doc_id": {
+            "type": "string"
+           },
+           "file": {
+            "type": "string"
+           },
+           "location": {
+            "type": "string"
+           },
+           "section": {
+            "type": "string"
+           },
+           "quote": {
+            "type": "string"
+           }
+          },
+          "required": [
+           "segment_id",
+           "doc_id",
+           "file",
+           "location",
+           "section",
+           "quote"
+          ],
+          "additionalProperties": true
+         }
+        },
+        "unverified_citations": {
+         "type": "array",
+         "items": {
+          "type": "object",
+          "properties": {
+           "segment_id": {
+            "type": "string"
+           },
+           "quote": {
+            "type": "string"
+           }
+          },
+          "required": [
+           "segment_id",
+           "quote"
+          ],
+          "additionalProperties": false
+         }
+        },
+        "strength_comment": {
+         "type": "string"
+        },
+        "improvement_comment": {
+         "type": "string"
+        },
+        "improvement_questions": {
+         "type": "array",
+         "items": {
+          "type": "string"
+         }
+        },
+        "missing_items": {
+         "type": "array",
+         "items": {
+          "type": "string"
+         }
+        },
+        "suppressed_missing_items": {
+         "type": "array",
+         "items": {
+          "type": "string"
+         }
+        },
+        "improvement_locations": {
+         "type": "array",
+         "items": {
+          "type": "object",
+          "properties": {
+           "segment_id": {
+            "type": "string"
+           },
+           "doc_id": {
+            "type": "string"
+           },
+           "file": {
+            "type": "string"
+           },
+           "location": {
+            "type": "string"
+           },
+           "section": {
+            "type": "string"
+           },
+           "quote": {
+            "type": "string"
+           }
+          },
+          "required": [
+           "segment_id",
+           "doc_id",
+           "file",
+           "location",
+           "section",
+           "quote"
+          ],
+          "additionalProperties": true
+         }
+        },
+        "rationale": {
+         "type": "string"
+        }
+       },
+       "required": [
+        "criterion_id",
+        "learning_outcome",
+        "text",
+        "raw_verdict",
+        "final_status",
+        "decision",
+        "needs_review",
+        "review_reasons",
+        "rules_applied",
+        "citations",
+        "unverified_citations",
+        "strength_comment",
+        "improvement_comment",
+        "improvement_questions",
+        "missing_items",
+        "suppressed_missing_items",
+        "improvement_locations",
+        "rationale"
+       ],
+       "additionalProperties": true
+      }
+     },
+     "files_reviewed": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "files_excluded": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "properties": {
+        "file": {
+         "type": "string"
+        },
+        "reason": {
+         "type": "string"
+        }
+       },
+       "required": [
+        "file",
+        "reason"
+       ],
+       "additionalProperties": true
+      }
+     },
+     "attention": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "assessor_notes": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "cross_unit_references": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     }
+    },
+    "required": [
+     "learner_id",
+     "learner_name",
+     "state",
+     "message",
+     "scope",
+     "overall",
+     "criteria",
+     "files_reviewed",
+     "files_excluded",
+     "attention",
+     "assessor_notes",
+     "cross_unit_references"
+    ],
+    "additionalProperties": true
+   }
+  }
+ },
+ "required": [
+  "schema_version",
+  "run_id",
+  "generated",
+  "unit_code",
+  "unit_title",
+  "scope",
+  "criteria_assessed",
+  "judge_provider",
+  "rules",
+  "learners"
+ ],
+ "additionalProperties": true
+}

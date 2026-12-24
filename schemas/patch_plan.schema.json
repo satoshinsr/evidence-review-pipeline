@@ -1,0 +1,174 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "patch_plan",
+ "type": "object",
+ "properties": {
+  "schema_version": {
+   "type": "integer"
+  },
+  "patch_id": {
+   "type": "string"
+  },
+  "generated": {
+   "type": "string"
+  },
+  "base_dir": {
+   "type": "string"
+  },
+  "plan_hash": {
+   "type": "string"
+  },
+  "files": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "file": {
+      "type": "string"
+     },
+     "sha256": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "file",
+     "sha256"
+    ],
+    "additionalProperties": true
+   }
+  },
+  "changes": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "occurrence_id": {
+      "type": "string"
+     },
+     "replacement_id": {
+      "type": "string"
+     },
+     "file": {
+      "type": "string"
+     },
+     "part": {
+      "type": "string"
+     },
+     "paragraph": {
+      "type": "integer"
+     },
+     "find": {
+      "type": "string"
+     },
+     "replace": {
+      "type": "string"
+     },
+     "before": {
+      "type": "string"
+     },
+     "after": {
+      "type": "string"
+     },
+     "note": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "occurrence_id",
+     "replacement_id",
+     "file",
+     "part",
+     "paragraph",
+     "find",
+     "replace",
+     "before",
+     "after",
+     "note"
+    ],
+    "additionalProperties": true
+   }
+  },
+  "skipped": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "occurrence_id": {
+      "type": "string"
+     },
+     "replacement_id": {
+      "type": "string"
+     },
+     "file": {
+      "type": "string"
+     },
+     "part": {
+      "type": "string"
+     },
+     "paragraph": {
+      "type": "integer"
+     },
+     "find": {
+      "type": "string"
+     },
+     "replace": {
+      "type": "string"
+     },
+     "before": {
+      "type": "string"
+     },
+     "after": {
+      "type": "string"
+     },
+     "note": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "occurrence_id",
+     "replacement_id",
+     "file",
+     "part",
+     "paragraph",
+     "find",
+     "replace",
+     "before",
+     "after",
+     "note"
+    ],
+    "additionalProperties": true
+   }
+  },
+  "manual": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "file": {
+      "type": "string"
+     },
+     "reason": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "file",
+     "reason"
+    ],
+    "additionalProperties": true
+   }
+  }
+ },
+ "required": [
+  "schema_version",
+  "patch_id",
+  "generated",
+  "base_dir",
+  "plan_hash",
+  "files",
+  "changes",
+  "skipped",
+  "manual"
+ ],
+ "additionalProperties": true
+}

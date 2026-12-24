@@ -1,0 +1,15 @@
+# Comparing a run with earlier runs, and copying judgements of unchanged work.
+schema_version: 1
+
+# What marking does when neither the command nor the run says otherwise:
+#   reuse     copy an earlier judgement when the same learner's evidence, files and criteria are identical
+#   run-only  take nothing from earlier runs
+default: reuse
+
+# On hold: never compared, never copied from, never judged again from here.
+# A run whose folder name matches is not opened at all.
+held_runs:
+  - "*on-hold*"
+# A run whose learner folder path contains one of these folder names is dropped after run.json is read.
+held_sources:
+  - "ON HOLD"

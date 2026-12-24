@@ -1,0 +1,140 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "input_manifest",
+ "type": "object",
+ "properties": {
+  "schema_version": {
+   "type": "integer"
+  },
+  "run_id": {
+   "type": "string"
+  },
+  "created": {
+   "type": "string"
+  },
+  "input_root": {
+   "type": "string"
+  },
+  "learner_layout": {
+   "type": "string",
+   "enum": [
+    "folder_per_learner",
+    "single_learner"
+   ]
+  },
+  "extractor_fingerprint": {
+   "type": "string"
+  },
+  "learners": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "learner_id": {
+      "type": "string"
+     },
+     "name": {
+      "type": "string"
+     },
+     "source": {
+      "type": "string"
+     },
+     "aliases": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "document_ids": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     }
+    },
+    "required": [
+     "learner_id",
+     "name",
+     "source",
+     "aliases",
+     "document_ids"
+    ],
+    "additionalProperties": true
+   }
+  },
+  "files": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "learner_id": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "rel_path": {
+      "type": "string"
+     },
+     "size": {
+      "type": "integer"
+     },
+     "sha256": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "role": {
+      "type": "string",
+      "enum": [
+       "document",
+       "archive",
+       "temp_system",
+       "unassigned",
+       "skipped"
+      ]
+     },
+     "doc_id": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "origin": {
+      "type": "string",
+      "enum": [
+       "file",
+       "archive_member"
+      ]
+     },
+     "note": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "learner_id",
+     "rel_path",
+     "size",
+     "sha256",
+     "role",
+     "doc_id",
+     "origin",
+     "note"
+    ],
+    "additionalProperties": true
+   }
+  }
+ },
+ "required": [
+  "schema_version",
+  "run_id",
+  "created",
+  "input_root",
+  "learner_layout",
+  "extractor_fingerprint",
+  "learners",
+  "files"
+ ],
+ "additionalProperties": true
+}

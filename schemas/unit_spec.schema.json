@@ -1,0 +1,94 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "unit_spec",
+ "type": "object",
+ "properties": {
+  "unit_code": {
+   "type": "string",
+   "minLength": 1
+  },
+  "title": {
+   "type": "string",
+   "minLength": 1
+  },
+  "qualification": {
+   "type": "string"
+  },
+  "level": {
+   "type": [
+    "string",
+    "integer"
+   ]
+  },
+  "spec_version": {
+   "type": [
+    "string",
+    "number"
+   ]
+  },
+  "legacy_codes": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   }
+  },
+  "learning_outcomes": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "minLength": 1
+     },
+     "title": {
+      "type": "string"
+     },
+     "criteria": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "properties": {
+        "id": {
+         "type": "string",
+         "minLength": 1
+        },
+        "text": {
+         "type": "string",
+         "minLength": 1
+        },
+        "guidance": {
+         "type": "string"
+        },
+        "indicators": {
+         "type": "array",
+         "items": {
+          "type": "string"
+         }
+        }
+       },
+       "required": [
+        "id",
+        "text"
+       ],
+       "additionalProperties": false
+      },
+      "minItems": 1
+     }
+    },
+    "required": [
+     "id",
+     "criteria"
+    ],
+    "additionalProperties": true
+   },
+   "minItems": 1
+  }
+ },
+ "required": [
+  "unit_code",
+  "title",
+  "learning_outcomes"
+ ],
+ "additionalProperties": true
+}

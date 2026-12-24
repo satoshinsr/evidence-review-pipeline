@@ -1,0 +1,9 @@
+# The persistent Excel tracker of learners, and assignments across runs.
+schema_version: 1
+enabled: true
+
+# A relative path is measured from the folder that CONTAINS the runs folder. With the
+# normal ./runs this is <this repository>/state/learner_assignment_tracker.xlsx (git-ignored).
+# Runs made with another --runs-dir keep their own tracker beside it, so practice data
+# stays out of the real one. Give an absolute path to use one workbook everywhere.
+path: state/learner_assignment_tracker.xlsx

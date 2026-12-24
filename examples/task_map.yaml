@@ -1,0 +1,12 @@
+# Optional (--task-map): one feedback file per learner per submitted task.
+# `folder` is a regular expression searched in each submitted file's path.
+# No learner names belong in this file.
+schema_version: 1
+qualification: Sample Certificate in Employability
+themes:
+  X/000/0001: {"1.1": "Strengths", "1.2": "Goal setting", "2.1": "Progress review", "2.2": "Using feedback"}
+tasks:
+  - {code: T1, order: 1, short: Development_Plan, folder: 'development[ _]plan', check_layout: true,
+     title: "Task 1 - Development plan", criteria: {X/000/0001: ["1.1", "1.2"]}}
+  - {code: T2, order: 2, short: Progress_Review, folder: 'progress[ _]screenshot|supporting[ _]evidence',
+     expect_owner_name: false, title: "Task 2 - Progress review", criteria: {X/000/0001: ["2.1", "2.2"]}}

@@ -1,0 +1,22 @@
+# Learner work, run output and private settings must never be committed.
+runs/
+local/
+state/
+submissions/
+examples/sample_submissions/
+*.xlsx
+*.csv
+*.jsonl
+.env
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Editors and operating systems
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

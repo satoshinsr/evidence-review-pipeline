@@ -1,0 +1,130 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "patch_spec",
+ "type": "object",
+ "properties": {
+  "patch_id": {
+   "type": "string",
+   "pattern": "^[A-Za-z0-9._-]+$"
+  },
+  "description": {
+   "type": "string"
+  },
+  "replacements": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "minLength": 1
+     },
+     "find": {
+      "type": "string",
+      "minLength": 1
+     },
+     "replace": {
+      "type": "string"
+     },
+     "reason": {
+      "type": "string",
+      "minLength": 1
+     },
+     "case_sensitive": {
+      "type": "boolean"
+     },
+     "whole_match": {
+      "type": "boolean"
+     },
+     "allow_in_prose": {
+      "type": "boolean"
+     }
+    },
+    "required": [
+     "id",
+     "find",
+     "replace",
+     "reason"
+    ],
+    "additionalProperties": false
+   },
+   "minItems": 1
+  },
+  "targets": {
+   "type": "object",
+   "properties": {
+    "base_dir": {
+     "type": "string"
+    },
+    "include": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "minLength": 1
+     },
+     "minItems": 1
+    },
+    "exclude": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    }
+   },
+   "required": [
+    "include"
+   ],
+   "additionalProperties": false
+  },
+  "exclude_occurrences": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   }
+  },
+  "protection": {
+   "type": "object",
+   "properties": {
+    "max_prose_words": {
+     "type": "integer"
+    }
+   },
+   "required": [],
+   "additionalProperties": false
+  },
+  "approval": {
+   "type": "object",
+   "properties": {
+    "approved": {
+     "type": "boolean"
+    },
+    "approved_by": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "approved_on": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "notes": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "approved"
+   ],
+   "additionalProperties": false
+  }
+ },
+ "required": [
+  "patch_id",
+  "replacements",
+  "targets",
+  "approval"
+ ],
+ "additionalProperties": false
+}

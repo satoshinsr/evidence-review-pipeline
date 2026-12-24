@@ -1,0 +1,62 @@
+# Date audit rules. The allowed window is cohort-specific, so it is blank here.
+# Set it in a cohort file (extends: this file) or pass --date-from / --date-to.
+schema_version: 1
+
+allowed_window:
+  start: null      # YYYY-MM-DD
+  end: null        # YYYY-MM-DD
+as_of: null        # dates after this are reported as "future"; null = today
+
+numeric_order: DMY          # how to read 03/04/2025: DMY or MDY
+# true: read numeric dates ONLY in that order. 11/28/2026 is then reported as not a valid
+# DMY date; it is never read the American way. false allows the other order as a fallback.
+strict_numeric_order: true
+# When the two readings disagree about the window:
+#   primary           - trust numeric_order; mark "ambiguous" if only the other reading is allowed
+#   flag_any_outside  - also mark "ambiguous" if only the other reading is outside
+ambiguous_policy: primary
+two_digit_year_pivot: 69    # 00-69 -> 2000s, 70-99 -> 1900s
+
+scan:
+  filenames: true
+  metadata: true
+  include_drafts: false     # drafts are decided by the marking rules profile
+  include_non_evidence: false  # true: also audit assessor / course documents (labelled as such)
+
+cv:
+  exclude: true
+  filename_patterns:
+    - '(?<![a-z])cv(?![a-z])'
+    - 'curriculum[ _\-]?vitae'
+    - '(?<![a-z])resume(?![a-z])'
+  # A CV section inside a larger document (matched against section headings).
+  heading_patterns:
+    - '^\W*(?:my )?(?:cv|curriculum vitae|resume)\W*$'
+  # A document whose first few segments contain one of these is treated as a CV.
+  content_patterns:
+    - '^\W*curriculum vitae\b'
+
+declarations:
+  exclude: true             # patterns come from the marking rules profile
+
+past_events:
+  exclude: true             # only applies to dates BEFORE the window
+  context_chars: 90
+  patterns:
+    - '\b(?:date of birth|d\.?o\.?b\.?|born)\b'
+    - '\b(?:graduated|qualified|completed (?:my )?(?:gcses?|a[ -]levels?|degree|diploma|course))\b'
+    - '\b(?:worked|employed|volunteered|studied|attended) (?:at|as|for|in|from)\b'
+    - '\b(?:previously|since|back in|history|founded|established|introduced|came into force)\b'
+    - '\b(?:accessed|retrieved|published|copyright|last updated)\b|©'
+    - '\b(?:act|regulations?)\s+\d{4}\b'
+
+# For each source: flag | info | ignore
+metadata_handling: info     # Office / PDF file properties (often inherited from templates)
+screenshot_handling: flag   # dates found by OCR in images
+filename_handling: flag
+
+# Month-name dates with no day ("March 2024") are checked as the whole month.
+check_month_year: true
+
+# Old unit codes to report wherever they appear (also taken from each unit spec's legacy_codes).
+legacy_unit_codes: []

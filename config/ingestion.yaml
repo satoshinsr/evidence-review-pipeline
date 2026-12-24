@@ -1,0 +1,48 @@
+# Ingestion defaults. To change settings for one cohort, copy only the keys you
+# need into a new file and add:  extends: <path to this file>
+schema_version: 1
+
+# folder_per_learner : every sub-folder of --submissions is one learner
+# single_learner     : the whole --submissions folder belongs to one learner
+#                      (same as passing --single-learner on the command line)
+learner_layout: folder_per_learner
+# In folder_per_learner mode, a .zip sitting directly in --submissions is one learner.
+top_level_archives_are_learners: true
+
+# Folder names skipped at any depth, including inside archives. backup / backups / zip hold earlier
+# copies and download archives, not evidence.
+ignore_dirs: ['.git', '__pycache__', 'node_modules', '__MACOSX', '$RECYCLE.BIN', 'backup', 'backups', 'zip']
+
+# Files with exactly these names (any folder, and inside archives) are listed as skipped and never
+# opened, so they reach no evidence, marking, date audit or feedback.
+exclude_file_names: []
+
+# Temporary / system files: reported in the hygiene report and never extracted.
+temp_file_patterns: ['~$*', '*.tmp', '*.temp', '.DS_Store', 'Thumbs.db', 'desktop.ini', '._*', '*.lnk', '*.part', '*.crdownload']
+
+hygiene:
+  max_path_length: 260
+
+limits:
+  max_file_mb: 100
+  max_archive_depth: 3
+  max_archive_members: 5000
+  max_archive_total_mb: 1024
+  max_pdf_pages: 300
+  max_sheet_rows: 5000
+
+extraction:
+  # A document with fewer characters than this is reported as "sparse".
+  sparse_min_chars: 40
+
+ocr:
+  enabled: true
+  tesseract_cmd: null        # null = search PATH and the usual install folders
+  language: eng
+  timeout_seconds: 90
+  ocr_embedded_images: true
+  min_image_side_px: 80      # smaller embedded images (icons, bullets) are skipped
+  min_chars: 15              # below this, retry with image pre-processing
+  min_confidence: 45         # 0-100 mean word confidence
+  pdf_page_min_chars: 25     # PDF pages with less text are rendered and OCR'd
+  pdf_render_dpi: 200

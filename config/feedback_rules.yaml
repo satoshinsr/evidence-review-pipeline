@@ -1,0 +1,36 @@
+# Learner feedback and assessor summary formatting.
+schema_version: 1
+
+format: md                  # md | docx | both
+
+# concise  : headings "Strengths" / "Gaps / Missing Evidence" /
+#            "Evidence Decisions". One line per criterion ("AC 1.1 - wording: comment"), then a list
+#            of file names. "Gaps" lists only criteria that are not accepted. No unit codes or
+#            'listed' markers anywhere, and no quotes in the first two sections. Date and file checks never appear in learner feedback:
+#            dates are in audits/<learner>_date_checks.md.
+# detailed : the longer numbered layout with quotes, locations and questions.
+layout: concise
+comment_max_chars: 200      # concise only: about two lines per comment; 0 = no limit
+
+# show_quotes, quote_max_chars, optional_improvements_for_met and the two include_*_for_learner
+# settings below apply to the detailed layout only. concise ignores them.
+show_quotes: true
+quote_max_chars: 160
+include_criterion_text: true
+
+# By default only criteria that are not met at all appear in the "improve" section.
+optional_improvements_for_met: false
+
+# Housekeeping notes about the learner's OWN files, shown in the "improve" section.
+include_date_findings_for_learner: false
+include_hygiene_findings_for_learner: false
+
+wording:
+  accepted: Accepted
+  not_accepted: Not Accepted
+  pending_note: awaiting assessor confirmation
+  unmet_label: null            # e.g. 'needs action': added to every criterion that is not met
+  scope_note: 'This is not a decision on a whole unit or the qualification.'   # '' leaves it out
+  held_banner: 'DRAFT - not for release. Your assessor has not yet confirmed every decision.'
+  no_strengths: 'No criterion-linked strengths could be confirmed from the current evidence.'
+  no_improvements: 'No further evidence is required for the criteria assessed.'

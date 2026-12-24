@@ -1,0 +1,43 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "learners",
+ "type": "object",
+ "properties": {
+  "learners": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "folder": {
+      "type": "string",
+      "minLength": 1
+     },
+     "display_name": {
+      "type": "string"
+     },
+     "aliases": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "exclude": {
+      "type": "boolean"
+     },
+     "learner_id": {
+      "type": "string",
+      "minLength": 1
+     }
+    },
+    "required": [
+     "folder"
+    ],
+    "additionalProperties": false
+   }
+  }
+ },
+ "required": [
+  "learners"
+ ],
+ "additionalProperties": true
+}

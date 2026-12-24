@@ -1,0 +1,11 @@
+# Assessor decisions (--overrides). Use these to resolve held criteria.
+# `learner` is a learner id (L001) or display name. All fields except
+# learner_comment are required.
+overrides:
+  - learner: L002
+    unit_code: X/000/0001
+    criterion_id: '2.1'
+    decision: Not Met          # Met | Not Met
+    assessor: Assessor name
+    reason: Viewed the unreadable image by hand; it shows no progress review.
+    learner_comment: Your evidence does not yet show a review of your progress.
