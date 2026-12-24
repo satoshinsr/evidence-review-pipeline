@@ -1,8 +1,10 @@
 # Evidence review pipeline
 
-Reviewing a class's coursework against a rubric means opening a lot of files and hunting for evidence. This command line tool does the hunting. It reads the files, lines the evidence up with each criterion and drafts the feedback.
+A command line tool that reads a class's coursework, lines up the evidence with each rubric criterion and drafts the feedback. The assessor makes the decision.
 
-The decision stays with the assessor. A "met" result with no quote you can check is held back. Nothing is written until you have chosen the criteria, and a named assessor can override any result.
+[How it works](docs/HOW_IT_WORKS.md) · [Build log](docs/BUILD_LOG.md) · [Licence](LICENSE)
+
+A "met" result with no quote you can check is held back. Nothing is written until you have chosen the criteria, and a named assessor can override any result.
 
 The units, learners and files in this repository are all made up.
 
@@ -32,6 +34,17 @@ python -m marking_agent feedback_formatter select --run <run folder> --auto
 ```
 
 `--auto` chooses the criteria for you, which here means every detected match. Leave it out to choose by number. With Tesseract installed, the sample gives two files marked ready and five held as drafts. The two ready files belong to assignments where nothing matched, and they say that no criteria were referenced.
+
+## Configuration reference
+
+| Setting | Default | Trade-off | How to change it |
+| --- | --- | --- | --- |
+| `partial_as_met` | `true` | Lenient. Partly met and borderline work counts as "met", and `raw_verdict` keeps the original. | Set it to `false` in your own rules file and pass `--marking-rules`. [Example](#partly-met-counts-as-met) |
+| Tesseract | Used if installed | Optional. Without it, screenshots aren't read, and "not met" results they might have changed are held for review. | Install it, or set `ocr.tesseract_cmd` in `config/ingestion.yaml` if it isn't found. |
+| Judge | `handoff` | Sends nothing. The run pauses until a person or an agent writes the replies. | `--provider` |
+| `claude_cli` judge | Off | Automatic, but **sends extracted learner text to Anthropic**. Not tested against the real service. | `--provider claude_cli` |
+
+`claude_cli` is never used as an automatic fallback. It runs only if you select it.
 
 ## Choosing a judge
 
