@@ -2,7 +2,7 @@
 
 A command line tool that reads a class's coursework, lines up the evidence with each rubric criterion and drafts the feedback. The assessor makes the decision.
 
-[How it works](docs/HOW_IT_WORKS.md) · [Build log](docs/BUILD_LOG.md) · [Licence](LICENSE)
+[How it works](docs/HOW_IT_WORKS.md) · [Field guide](docs/FIELD_GUIDE.md) · [Build log](docs/BUILD_LOG.md) · [Licence](LICENSE)
 
 A "met" result with no quote you can check is held back. Nothing is written until you have chosen the criteria, and a named assessor can override any result.
 
